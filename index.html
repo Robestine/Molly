@@ -833,6 +833,34 @@ h1,.swti,.apt0{font-weight:700!important;letter-spacing:-.035em!important}
 .hxti b{font-size:12px;font-weight:500;color:rgba(255,255,255,.55)}
 .hxti .mup{color:#30d158}.hxti .mdn{color:#ff453a}.hxti .mvi{color:#bf8cff}
 .hxti span{font-size:12.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+
+/* ===== Île dynamique ===== */
+.isl{position:relative;align-self:center;width:240px;height:42px;margin:0 auto 2px;border-radius:999px;background:#0a0a0b;box-shadow:inset 0 0 0 1px #222,0 14px 34px rgba(0,0,0,.7);overflow:hidden;cursor:pointer;transition:width .45s cubic-bezier(.2,.9,.25,1.05),height .45s cubic-bezier(.2,.9,.25,1.05),border-radius .45s;flex:none}
+.isl.open{width:100%;height:auto;min-height:150px;border-radius:30px}
+.isc{position:absolute;inset:0;transition:opacity .2s}
+.isl.open .isc{opacity:0;pointer-events:none}
+.isi{position:absolute;inset:0;display:flex;align-items:center;gap:9px;padding:0 14px 0 7px;opacity:0;transform:translateY(14px);transition:all .45s cubic-bezier(.2,.8,.2,1)}
+.isi.on{opacity:1;transform:none}.isi.out{opacity:0;transform:translateY(-14px)}
+.isd{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;flex:none}.isd .i{width:15px;height:15px;stroke-width:2.2}
+.ist{flex:1;min-width:0;display:flex;align-items:baseline;justify-content:space-between;gap:8px;font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;color:#f5f5f7}
+.ist b{font-weight:600;overflow:hidden;text-overflow:ellipsis;color:#f5f5f7}
+.ist span{flex:none;font-weight:700;overflow:hidden;text-overflow:ellipsis;max-width:60%}
+.ist .mup{color:#30d158}.ist .mdn{color:#ff453a}.ist .mvi{color:#bf8cff}
+.isx{display:none;padding:16px 16px 14px}
+.isl.open .isx{display:block;animation:isxin .35s .1s both}
+@keyframes isxin{from{opacity:0}}
+.isx1{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.isxi{width:44px;height:44px;border-radius:13px;background:linear-gradient(135deg,#ff453a,#8e0b16);display:grid;place-items:center;flex:none}.isxi .i{width:22px;height:22px}
+.isx1 b{display:block;font-size:16px;font-weight:600}.isx1 small{display:block;font-size:12.5px;color:#86868b;text-transform:none!important;letter-spacing:0!important;font-family:inherit!important}
+.isx2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.isx2 button{text-align:left;padding:9px 11px;border-radius:14px;background:rgba(255,255,255,.06);color:#f5f5f7;font-size:13px;font-weight:700;line-height:1.3;display:flex;flex-direction:column;gap:2px;min-width:0}
+.isx2 button b{font-size:11.5px;font-weight:500;color:#86868b}
+.isx2 button span{font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.isx2 .mup{color:#30d158}.isx2 .mdn{color:#ff453a}.isx2 .mvi{color:#bf8cff}
+.islw{position:relative;height:42px;flex:none;z-index:30;display:flex;justify-content:center}
+.isl{position:absolute!important;top:0;left:50%;transform:translateX(-50%);margin:0!important}
+.isl.open{width:100%!important}
+.ist b{flex:none!important}
 </style>
 </head>
 <body>
@@ -4535,7 +4563,7 @@ V.home=()=>{const d=new Date(),nm=d.getHours()*60+d.getMinutes(),p=priority(),k=
  it.sort((a,b)=>a.t-b.t);const L=it.slice(0,3);
  L.push({h:'À faire',ti:'Tâches',s:ts.length?ts.slice(0,2).map(t=>t.title).join(' · '):'Tout est fait 👌',v:String(ts.length),c:'#7dffb0',go:'taches'});
  const grad=L.map(x=>x.c).join(',');
- return`<header class="hxh"><div class="hxhl"><div class="hxk">${esc(dl)} · ${pad(d.getHours())}:${pad(d.getMinutes())}</div><div class="hxt">Aujourd’hui.</div></div><div class="hxtk">${(()=>{try{tickHTML()}catch(e){}return TICKIT.map((x,i)=>`<button class="hxti${i===0?' on':''}" data-a="go" data-v="${x[1]}">${x[0]}</button>`).join('')})()}</div></header>
+ return islHTML()+`<header class="hxh"><div class="hxhl"><div class="hxk">${esc(dl)} · ${pad(d.getHours())}:${pad(d.getMinutes())}</div><div class="hxt">Aujourd’hui.</div></div></header>
  <button class="hxhero" data-a="go" data-v="argent"><span class="hxorb"></span><span class="hxhv"><span class="hxlb">Disponible</span><b>${Math.round(rm).toLocaleString('fr-FR')} €</b><small>${eur0(rm/30)} par jour jusqu’au 25</small></span></button>
  ${p.a?`<div class="hxnow"><span>${esc(p.t)}</span><button data-a="${p.a}" data-v="${esc(p.v||'')}">${esc(p.a==='doneTask'?'Fait':p.b.split(' ')[0].replace(/,$/,''))}</button></div>`:''}
  <div class="hxtl" style="--g:linear-gradient(${grad})">${L.map(x=>`<button class="hxi" data-a="go" data-v="${x.go}" style="--c:${x.c}"><i></i><span class="hxl"><span class="hxr"><b>${esc(x.ti)}</b><em>${esc(x.h)}</em></span><span class="hxr"><small>${esc(x.s)}</small><strong class="${x.vs?'sm':''}">${esc(x.v)}</strong></span></span></button>`).join('')}</div>`};
@@ -4769,6 +4797,8 @@ const A={
  go:v=>{location.hash=v==='home'?'':v;if(v==='home'){view='home';render();scrollTo(0,0)}},
  close:closeSheet,
  quick:()=>quickSheet(),
+ islT:()=>{const e=$('#isl');if(e)e.classList.toggle('open')},
+ islGo:v=>{A.go(v)},
  asMenu:()=>{asst.menu=asst.menu?0:1;render()},
  asGo:v=>{asst.menu=0;if(view===v)render();else A.go(v)},
  asAdd:()=>{asst.menu=0;render();quickSheet()},
@@ -4949,7 +4979,16 @@ function asMic(){const R=window.SpeechRecognition||window.webkitSpeechRecognitio
 document.addEventListener('submit',e=>{if(e.target&&e.target.id==='asf'){e.preventDefault();const q=$('#asq');asSend(q&&q.value)}});
 document.addEventListener('input',e=>{if(e.target&&e.target.id==='asq')asst.q=e.target.value});
 
-setInterval(()=>{const b=document.querySelector('.hxtk');if(!b||document.hidden)return;const L=[...b.children];if(L.length<2)return;const i=L.findIndex(x=>x.classList.contains('on'));L.forEach(x=>x.classList.remove('on','out'));L[i<0?0:i].classList.add('out');L[(i+1)%L.length].classList.add('on')},3200);
+setInterval(()=>{const b=document.querySelector('.isl:not(.open) .isc');if(!b||document.hidden)return;const L=[...b.children];if(L.length<2)return;const i=L.findIndex(x=>x.classList.contains('on'));L.forEach(x=>x.classList.remove('on','out'));L[i<0?0:i].classList.add('out');L[(i+1)%L.length].classList.add('on')},3200);
+
+function islHTML(){try{tickHTML()}catch(e){}
+ const IC={'argent':['argent','#30d158'],'argent-epa':['trend','#ffd60a'],'argent-dep':['argent','#ff9f0a'],'agenda':['agenda','#bf8cff']};
+ const ne=(()=>{try{return nextEv()}catch(e){return null}})();const it=[];
+ if(ne){const st=toMin(ne.start)+ne.day*1440,nm=nowMin(),m=st-nm;it.push({h:`<b>${esc(ne.title.length>22?ne.title.slice(0,21)+'…':ne.title)}</b><span style="color:#ff6b6b">${ne.day===0?'':ne.day===1?'Dem. ':short(ne.d)+' '}${esc(ne.start)}</span>`,i:'agenda',c:'#ff6b6b'})}
+ TICKIT.forEach(x=>{const k=IC[x[1]]||['plus','#f5f5f7'];it.push({h:x[0],i:k[0],c:k[1]})});
+ if(!it.length)return'';
+ const head=ne?(()=>{const st=toMin(ne.start)+ne.day*1440,m=st-nowMin();return`<div class="isx1"><span class="isxi"><i>${ic.agenda}</i></span><span class="grow"><b>${esc(ne.title)}</b><small>${ne.day===0?'Aujourd’hui':ne.day===1?'Demain':short(ne.d)} · ${esc(ne.start)} → ${esc(ne.end)}${m>0?' · dans '+hm(m):''}</small></span></div>`})():'';
+ return`<div class="islw"><div class="isl" id="isl" data-a="islT"><div class="isc">${it.map((x,i)=>`<span class="isi${i===0?' on':''}"><span class="isd" style="color:${x.c};background:color-mix(in srgb,${x.c} 18%,transparent)">${ic[x.i]||''}</span><span class="ist">${x.h}</span></span>`).join('')}</div><div class="isx">${head}<div class="isx2">${TICKIT.map(x=>`<button data-a="islGo" data-v="${x[1]}">${x[0]}</button>`).join('')}</div></div></div></div>`}
 const QADD=[['addExp','Dépense','argent','#FF3B30'],['addIn','Rentrée','argent','#FF3B30'],['qMeal','Repas','repas','#FF9F0A'],['addTask','Tâche','taches','#0A84FF'],['addEv','Rendez-vous','agenda','#BF5AF2'],['addWk','Séance','sport','#64D2FF'],['addSleep','Nuit','sommeil','#8C9CFF'],['addWeight','Pesée','scale','#64D2FF']];
 const QLBL={addProj:'Projet',addFixed:'Charge fixe',addInc:'Revenu',addCat:'Budget',addSkill:'Skill',addStep:'Étape',addNote:'Note'};
 function quickSheet(){closeSheet();const ctx=pgAdd&&QLBL[pgAdd]?`<button class="qt wide" data-a="${pgAdd}"><span style="color:#FF3B30">${ic.plus}</span>${QLBL[pgAdd]}<small>sur cette page</small></button>`:'';
