@@ -822,6 +822,17 @@ h1,.swti,.apt0{font-weight:700!important;letter-spacing:-.035em!important}
 #app .tkc{border-radius:50%!important;width:24px!important;height:24px!important;box-shadow:none!important;border:2px solid var(--c)!important}
 #app:not(.t-home) .tile .ti,#app:not(.t-home) .nwi,#app:not(.t-home) .upi{color:var(--dc)!important}
 #app .tkh{color:#ff6b6b!important}
+
+/* bandeau d'infos dans l'en-tête, défilement vertical */
+.hxh{align-items:stretch!important;gap:12px}
+.hxhl{flex:none}
+.hxtk{position:relative;flex:1;min-width:0;overflow:hidden;border-radius:18px;background:linear-gradient(135deg,rgba(255,255,255,.08),rgba(255,255,255,.02));box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
+.hxti{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;gap:3px;padding:8px 12px;text-align:left;color:#fff;font-size:14px;font-weight:700;line-height:1.2;opacity:0;transform:translateY(100%);transition:transform .5s cubic-bezier(.2,.8,.2,1),opacity .5s}
+.hxti.on{opacity:1;transform:none}
+.hxti.out{opacity:0;transform:translateY(-100%)}
+.hxti b{font-size:12px;font-weight:500;color:rgba(255,255,255,.55)}
+.hxti .mup{color:#30d158}.hxti .mdn{color:#ff453a}.hxti .mvi{color:#bf8cff}
+.hxti span{font-size:12.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 </style>
 </head>
 <body>
@@ -1067,7 +1078,7 @@ function lifeHTML(){const A=6*60,SP=24*60,td=iso(),nm=nowMin(),now=nm<A?nm+SP:nm
 
 
 function savGain(){const st=savInit().filter(a=>a.sym&&num(a.qty)>0&&a.inv!=null&&num(a.inv)>0);if(!st.length)return null;const v=st.reduce((t,a)=>t+savVal(a),0),i=st.reduce((t,a)=>t+num(a.inv),0);return{g:v-i,p:(v/i-1)*100,all:st.length===savInit().filter(a=>a.sym&&num(a.qty)>0).length}}
-function tickHTML(){const it=[];const ar=v=>v>=0?`<span class="up">▲ +${eur(v)}</span>`:`<span class="dn">▼ −${eur(-v)}</span>`;
+let TICKIT=[];function tickHTML(){const it=[];const ar=v=>v>=0?`<span class="up">▲ +${eur(v)}</span>`:`<span class="dn">▼ −${eur(-v)}</span>`;
  try{fetchPx()}catch(e){}
  try{const ac=savInit(),tot=savTotal();if(tot>0){const st=ac.filter(a=>a.sym&&num(a.qty)>0),t24=Math.floor(Date.now()/1000)-86400,d24=st.reduce((x,a)=>x+num(a.qty)*(pxNow(a.sym)-pxAt(a.sym,t24)),0),G=savGain(),pc=v=>(v>=0?'+':'')+v.toFixed(2).replace('.',',')+' %';
   {const pr=savR;savR='1J';const pts=savSeries();savR=pr;const d0=pts&&pts[0]?pts[0].v:tot;const dv=tot-d0,pp=d0?dv/d0*100:0;
@@ -1078,7 +1089,7 @@ function tickHTML(){const it=[];const ar=v=>v>=0?`<span class="up">▲ +${eur(v)
   it.push([`<b>Aujourd’hui</b> ${ex.length?`${eur(sx)} · ${ex.length} achat${ex.length>1?'s':''}`:'<span class="mup">0 € dépensé</span>'}`,'argent-dep'])}catch(e){}
  try{let bd=null;for(let i=0;i<366&&!bd;i++){const dd=addDays(iso(),i),e=evRaw(dd).find(e=>!isHidden(e)&&/anniv|birthday/i.test(e.title));if(e)bd={n:e.title.replace(/^(joyeux\s+)?anniversaire\s*(de|d['’])?\s*|birthday\s*/i,'').replace(/[’']s birthday/i,'').trim()||e.title,i,d:dd}}
   if(bd)it.push([`<b>🎂 ${esc(bd.n)}</b> <span class="mvi">${bd.i===0?'aujourd’hui':bd.i===1?'demain':short(bd.d)+' · J-'+bd.i}</span>`,'agenda'])}catch(e){}
- if(!it.length)return'';const h=it.map(([x,a])=>`<span class="mit" role="button" data-a="go" data-v="${a}">${x}</span><i>◆</i>`).join(''),dur=12;
+ TICKIT=it;if(!it.length)return'';const h=it.map(([x,a])=>`<span class="mit" role="button" data-a="go" data-v="${a}">${x}</span><i>◆</i>`).join(''),dur=12;
  return`<div class="mtick"><span class="mlv"><i></i>LIVE</span><div class="mrun" style="animation-duration:${dur}s;animation-delay:-${((Date.now()/1000)%dur).toFixed(2)}s">${h}${h}</div></div>`}
 function homeFit(){const a=document.getElementById('app');if(!a)return;a.classList.remove('roomy');if(view!=='home'||!a.classList.contains('t-home'))return;const H=innerHeight,need=()=>document.documentElement.scrollHeight;if(H-need()>-1){const kids=[...a.children].reduce((t,c)=>t+c.getBoundingClientRect().height,0);a.classList.add('roomy');if(need()>H+1)a.classList.remove('roomy')}}
 addEventListener('resize',()=>{try{homeFit()}catch(e){}});
@@ -4524,8 +4535,7 @@ V.home=()=>{const d=new Date(),nm=d.getHours()*60+d.getMinutes(),p=priority(),k=
  it.sort((a,b)=>a.t-b.t);const L=it.slice(0,3);
  L.push({h:'À faire',ti:'Tâches',s:ts.length?ts.slice(0,2).map(t=>t.title).join(' · '):'Tout est fait 👌',v:String(ts.length),c:'#7dffb0',go:'taches'});
  const grad=L.map(x=>x.c).join(',');
- return`<header class="hxh"><div><div class="hxk">${esc(dl)} · ${pad(d.getHours())}:${pad(d.getMinutes())}</div><div class="hxt">Aujourd’hui.</div></div></header>
- ${tickHTML()}
+ return`<header class="hxh"><div class="hxhl"><div class="hxk">${esc(dl)} · ${pad(d.getHours())}:${pad(d.getMinutes())}</div><div class="hxt">Aujourd’hui.</div></div><div class="hxtk">${(()=>{try{tickHTML()}catch(e){}return TICKIT.map((x,i)=>`<button class="hxti${i===0?' on':''}" data-a="go" data-v="${x[1]}">${x[0]}</button>`).join('')})()}</div></header>
  <button class="hxhero" data-a="go" data-v="argent"><span class="hxorb"></span><span class="hxhv"><span class="hxlb">Disponible</span><b>${Math.round(rm).toLocaleString('fr-FR')} €</b><small>${eur0(rm/30)} par jour jusqu’au 25</small></span></button>
  ${p.a?`<div class="hxnow"><span>${esc(p.t)}</span><button data-a="${p.a}" data-v="${esc(p.v||'')}">${esc(p.a==='doneTask'?'Fait':p.b.split(' ')[0].replace(/,$/,''))}</button></div>`:''}
  <div class="hxtl" style="--g:linear-gradient(${grad})">${L.map(x=>`<button class="hxi" data-a="go" data-v="${x.go}" style="--c:${x.c}"><i></i><span class="hxl"><span class="hxr"><b>${esc(x.ti)}</b><em>${esc(x.h)}</em></span><span class="hxr"><small>${esc(x.s)}</small><strong class="${x.vs?'sm':''}">${esc(x.v)}</strong></span></span></button>`).join('')}</div>`};
@@ -4938,6 +4948,8 @@ function asMic(){const R=window.SpeechRecognition||window.webkitSpeechRecognitio
   r.onend=()=>{if(b)b.classList.remove('rec');if(fin.trim())asSend(fin)};r.start()}catch(e){kb()}}
 document.addEventListener('submit',e=>{if(e.target&&e.target.id==='asf'){e.preventDefault();const q=$('#asq');asSend(q&&q.value)}});
 document.addEventListener('input',e=>{if(e.target&&e.target.id==='asq')asst.q=e.target.value});
+
+setInterval(()=>{const b=document.querySelector('.hxtk');if(!b||document.hidden)return;const L=[...b.children];if(L.length<2)return;const i=L.findIndex(x=>x.classList.contains('on'));L.forEach(x=>x.classList.remove('on','out'));L[i<0?0:i].classList.add('out');L[(i+1)%L.length].classList.add('on')},3200);
 const QADD=[['addExp','Dépense','argent','#FF3B30'],['addIn','Rentrée','argent','#FF3B30'],['qMeal','Repas','repas','#FF9F0A'],['addTask','Tâche','taches','#0A84FF'],['addEv','Rendez-vous','agenda','#BF5AF2'],['addWk','Séance','sport','#64D2FF'],['addSleep','Nuit','sommeil','#8C9CFF'],['addWeight','Pesée','scale','#64D2FF']];
 const QLBL={addProj:'Projet',addFixed:'Charge fixe',addInc:'Revenu',addCat:'Budget',addSkill:'Skill',addStep:'Étape',addNote:'Note'};
 function quickSheet(){closeSheet();const ctx=pgAdd&&QLBL[pgAdd]?`<button class="qt wide" data-a="${pgAdd}"><span style="color:#FF3B30">${ic.plus}</span>${QLBL[pgAdd]}<small>sur cette page</small></button>`:'';
