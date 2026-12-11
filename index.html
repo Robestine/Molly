@@ -861,6 +861,10 @@ h1,.swti,.apt0{font-weight:700!important;letter-spacing:-.035em!important}
 .isl{position:absolute!important;top:0;left:50%;transform:translateX(-50%);margin:0!important}
 .isl.open{width:100%!important}
 .ist b{flex:none!important}
+.hxh4{flex-direction:column!important;align-items:center!important;justify-content:center;gap:2px!important;text-align:center!important;padding:20px 18px 18px!important;background:radial-gradient(80% 80% at 50% 120%,rgba(255,69,58,.28),transparent 70%),linear-gradient(160deg,rgba(255,255,255,.06),rgba(255,255,255,.015))!important}
+.hxh4 .hxlb{font-size:13px;font-weight:600;color:#ff6b6b}
+.hxh4 b{font-size:80px;font-weight:700;letter-spacing:-.06em;line-height:1;background:linear-gradient(180deg,#fff 30%,#ff6b6b);-webkit-background-clip:text;background-clip:text;color:transparent;white-space:nowrap}
+.hxh4 small{font-size:13px;color:rgba(255,255,255,.55);text-transform:none!important;letter-spacing:0!important;font-family:inherit!important}
 </style>
 </head>
 <body>
@@ -4564,7 +4568,7 @@ V.home=()=>{const d=new Date(),nm=d.getHours()*60+d.getMinutes(),p=priority(),k=
  L.push({h:'À faire',ti:'Tâches',s:ts.length?ts.slice(0,2).map(t=>t.title).join(' · '):'Tout est fait 👌',v:String(ts.length),c:'#7dffb0',go:'taches'});
  const grad=L.map(x=>x.c).join(',');
  return islHTML()+`<header class="hxh"><div class="hxhl"><div class="hxk">${esc(dl)} · ${pad(d.getHours())}:${pad(d.getMinutes())}</div><div class="hxt">Aujourd’hui.</div></div></header>
- <button class="hxhero" data-a="go" data-v="argent"><span class="hxorb"></span><span class="hxhv"><span class="hxlb">Disponible</span><b>${Math.round(rm).toLocaleString('fr-FR')} €</b><small>${eur0(rm/30)} par jour jusqu’au 25</small></span></button>
+ <button class="hxhero hxh4" data-a="go" data-v="argent"><span class="hxlb">Disponible jusqu’au 25</span><b>${Math.round(rm).toLocaleString('fr-FR')} €</b><small>soit ${eur0(rm/30)} par jour</small></button>
  ${p.a?`<div class="hxnow"><span>${esc(p.t)}</span><button data-a="${p.a}" data-v="${esc(p.v||'')}">${esc(p.a==='doneTask'?'Fait':p.b.split(' ')[0].replace(/,$/,''))}</button></div>`:''}
  <div class="hxtl" style="--g:linear-gradient(${grad})">${L.map(x=>`<button class="hxi" data-a="go" data-v="${x.go}" style="--c:${x.c}"><i></i><span class="hxl"><span class="hxr"><b>${esc(x.ti)}</b><em>${esc(x.h)}</em></span><span class="hxr"><small>${esc(x.s)}</small><strong class="${x.vs?'sm':''}">${esc(x.v)}</strong></span></span></button>`).join('')}</div>`};
 function priority(){const pi=payInfo(),h=new Date().getHours(),td=iso();
