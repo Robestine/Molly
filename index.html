@@ -742,6 +742,36 @@ h1,.swti,.apt0{font-weight:700!important;letter-spacing:-.035em!important}
 .swlife .ltk span{font-size:10.5px!important;font-weight:500!important}
 .swlife .lb em{font-size:11px!important;font-weight:600!important;text-transform:none!important;color:rgba(255,255,255,.8)!important}
 .swav0{display:grid;place-items:center;background:linear-gradient(160deg,#3a3a3e,#1c1c1e);font-weight:700;font-size:18px;color:#fff}
+
+/* ===== Accueil Hero + fil ===== */
+#app.t-home{display:flex!important;flex-direction:column;gap:12px!important}
+.hxh{display:flex;justify-content:space-between;align-items:flex-end;padding-top:4px}
+.hxk{font-size:13px;color:rgba(255,255,255,.55);font-weight:500}
+.hxt{font-size:36px;font-weight:700;letter-spacing:-.035em;line-height:1.05;margin-top:2px}
+.hxav{width:52px;height:52px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 1.5px rgba(255,255,255,.35)}
+.hxav0{display:grid;place-items:center;background:#1c1c1e;font-weight:700}
+.hxhero{position:relative;display:flex;align-items:center;gap:18px;width:100%;text-align:left;padding:18px 18px;border-radius:28px;background:radial-gradient(80% 90% at 15% 50%,rgba(197,15,29,.38),transparent 70%),linear-gradient(160deg,rgba(255,255,255,.08),rgba(255,255,255,.02));box-shadow:inset 0 1px 0 rgba(255,255,255,.18);overflow:hidden;color:#fff}
+.hxorb{width:96px;height:96px;flex:none;border-radius:50%;background:radial-gradient(circle at 32% 28%,#fff 0%,#ff6b6b 18%,#c50f1d 62%,#000 100%);box-shadow:0 18px 50px -8px #c50f1d,inset -10px -14px 30px rgba(0,0,0,.6);animation:hxfl 5s ease-in-out infinite}
+@keyframes hxfl{50%{transform:translateY(-6px)}}
+.hxhv{display:flex;flex-direction:column;min-width:0}
+.hxlb{font-size:13px;font-weight:600;color:#ff6b6b}
+.hxhv b{font-size:50px;font-weight:700;letter-spacing:-.05em;line-height:1.02;background:linear-gradient(180deg,#fff,#ff8a80);-webkit-background-clip:text;background-clip:text;color:transparent;white-space:nowrap}
+.hxhv small{font-size:12.5px;color:rgba(255,255,255,.55);margin-top:4px;text-transform:none!important;letter-spacing:0!important}
+.hxnow{display:flex;align-items:center;gap:10px;padding:10px 10px 10px 16px;border-radius:18px;background:rgba(255,255,255,.06);font-size:14px;font-weight:600}
+.hxnow span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hxnow button{background:#fff;color:#000;font-weight:700;font-size:13px;padding:7px 14px;border-radius:999px;flex:none}
+.hxtl{position:relative;display:flex;flex-direction:column;gap:10px;padding-left:24px;flex:1;justify-content:space-between}
+.hxtl::before{content:"";position:absolute;left:6px;top:14px;bottom:14px;width:2px;border-radius:1px;background:var(--g)}
+.hxi{position:relative;display:block;width:100%;text-align:left;padding:12px 14px;border-radius:18px;color:#fff;background:linear-gradient(135deg,color-mix(in srgb,var(--c) 18%,transparent),rgba(255,255,255,.03));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--c) 38%,transparent);flex:1;max-height:92px;display:flex;align-items:center}
+.hxi>i{position:absolute;left:-24px;top:50%;margin-top:-6px;width:12px;height:12px;border-radius:50%;background:var(--c);box-shadow:0 0 14px var(--c)}
+.hxl{display:flex;flex-direction:column;gap:3px;width:100%;min-width:0}
+.hxr{display:flex;justify-content:space-between;align-items:baseline;gap:10px;min-width:0}
+.hxr b{font-size:16px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hxr em{font-style:normal;font-size:13px;color:var(--c);font-weight:600;flex:none}
+.hxr small{font-size:12.5px;color:rgba(255,255,255,.55);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-transform:none!important;letter-spacing:0!important}
+.hxr strong{font-size:20px;font-weight:700;letter-spacing:-.02em;flex:none}
+.hxr strong.sm{font-size:13px;font-weight:600;color:rgba(255,255,255,.8)}
+.hxtl{justify-content:flex-start!important}.hxi{max-height:118px!important}
 </style>
 </head>
 <body>
@@ -4433,16 +4463,21 @@ const top=(t,add,back)=>{pgAdd=add||null;const root=ROOTS.includes(view);if(!bac
 const empty=t=>`<div class="empty">${esc(t)}</div>`;
 
 const AVSRC="";
-V.home=()=>{const d=new Date(),p=priority(),k=kcalToday(),sl=sleepSorted()[0],left=Math.round(S.set.kcal-k.kcal),rm=resteMois(),ts=sortedTasks();
- const dl=(w=>w[0].toUpperCase()+w.slice(1))(d.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'}))+' · '+pad(d.getHours())+':'+pad(d.getMinutes());
- const cards=[];
- if(p.a)cards.push(`<div class="swc sw-n"><div class="swk2"><span>Maintenant</span><span>${esc(p.s)}</span></div><div class="swr"><b class="swv sm">${esc(p.t)}</b>${p.a==='doneTask'?`<button class="swb" data-a="doneTask" data-v="${esc(p.v||'')}">Fait</button>`:`<button class="swb" data-a="${p.a}" data-v="${esc(p.v||'')}">${esc(p.b.replace(/^Oui, elle est là$/,'Oui').replace(/^Ouvrir la checklist$/,'Ouvrir').replace(/^Enregistrer une séance$/,'Go').replace(/^Noter ma nuit$/,'Noter').replace(/^Voir mon bilan$/,'Voir'))}</button>`}</div></div>`);
- cards.push(`<button class="swc sw-r" data-a="go" data-v="argent"><div class="swk2"><span>Disponible</span><span>${eur0(rm/30)} / jour</span></div><b class="swv">${Math.round(rm).toLocaleString('fr-FR')} €</b></button>`);
- cards.push(`<button class="swc sw-d" data-a="go" data-v="repas"><div class="swk2"><span>Calories</span><span>${left>=0?left+' restantes':(-left)+' en trop'}</span></div><div class="swr"><b class="swv">${Math.round(k.kcal).toLocaleString('fr-FR')}<small> / ${S.set.kcal}</small></b></div></button>`);
- {const sc=sl?sleepCalc(sl):null;cards.push(`<button class="swc sw-s" data-a="go" data-v="sommeil"><div class="swk2"><span>Sommeil</span><span>${sl?esc(sl.bed)+' → '+esc(sl.wake):'aucune nuit notée'}</span></div><b class="swv">${sc?sc.score:'—'}${sc?`<small> · ${hm(sc.dur)}</small>`:''}</b></button>`)}
- cards.push(`<div class="swc sw-w"><button class="swk2" data-a="go" data-v="taches"><span>Tâches · ${ts.length}</span><span>tout voir ›</span></button>${ts.length?ts.slice(0,p.a?2:3).map(t=>`<div class="swt"><button class="swck" data-a="doneTask" data-v="${t.id}" aria-label="Fait"></button><button class="swtt" data-a="editTask" data-v="${t.id}">${esc(t.title)}</button></div>`).join(''):'<div class="swt"><span class="swtt">Tout est fait 👌</span></div>'}</div>`);
- return`<header class="swh"><div><div class="swk"><span>${esc(dl)}</span><a class="swsy" href="shortcuts://run-shortcut?name=Molly%20sync" data-sync="1" aria-label="Synchroniser l’iPhone"><span class="sdot${S.appleAt&&Date.now()-S.appleAt<6*36e5?' ok':''}"></span>↻</a>${S.wx?`<button class="swwx" data-a="wx">${S.wx.cur.t}°</button>`:''}</div><div class="swti">Aujourd’hui</div></div>${S.avatar?`<img class="swav" alt="2M" src="${S.avatar}">`:`<span class="swav swav0">2M</span>`}</header>
- <section class="swlife">${lifeHTML()}</section>${tickHTML()}<div class="swst">${cards.join('')}</div>`};
+V.home=()=>{const d=new Date(),nm=d.getHours()*60+d.getMinutes(),p=priority(),k=kcalToday(),sl=sleepSorted()[0],left=Math.round(S.set.kcal-k.kcal),rm=resteMois(),ts=sortedTasks();
+ const dl=(w=>w[0].toUpperCase()+w.slice(1))(d.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'}));
+ const wk=toMin(S.set.wake||'10:00'),ph=toMin(S.set.phone||'01:00'),night=(ph<wk?(nm>=ph&&nm<wk):(nm>=ph||nm<wk));
+ const it=[];
+ if(night){const sc=sl?sleepCalc(sl):null;it.push({t:wk+(nm>wk?1440:0),h:S.set.wake,ti:'Réveil',s:sc?'Cette nuit : '+hm(sc.dur):'Objectif '+S.set.sleepH+' h',v:sc?String(sc.score):'—',c:'#9d9bff',go:'sommeil'})}
+ const evs=[];for(let i=0;i<2&&evs.length<2;i++){evOn(addDays(iso(),i)).forEach(e=>{if(evs.length<2&&(i>0||toMin(e.end)>nm))evs.push({e,i})})}
+ evs.forEach(({e,i})=>{const st=toMin(e.start)+i*1440,mins=st-nm,soon=mins>0?(mins<60?'dans '+mins+' min':'dans '+hm(mins)):'en cours';it.push({t:st,h:(i?'Demain ':'')+e.start,ti:e.title.length>24?e.title.slice(0,23)+'…':e.title,s:'jusqu’à '+e.end,v:soon,vs:1,c:/job|wildness/i.test(e.title)?'#ff6b6b':'#bf8cff',go:'agenda'})});
+ const h=d.getHours();if(h<21||night){const lunch=h<14||night;it.push({t:(lunch?750:1200)+(night&&nm>wk?1440:0),h:lunch?'12:30':'20:00',ti:lunch?'Déjeuner':'Dîner',s:left>=0?'kcal disponibles':'kcal en trop',v:Math.abs(left).toLocaleString('fr-FR'),c:'#ffb86b',go:'repas'})}
+ it.sort((a,b)=>a.t-b.t);const L=it.slice(0,3);
+ L.push({h:'À faire',ti:'Tâches',s:ts.length?ts.slice(0,2).map(t=>t.title).join(' · '):'Tout est fait 👌',v:String(ts.length),c:'#7dffb0',go:'taches'});
+ const grad=L.map(x=>x.c).join(',');
+ return`<header class="hxh"><div><div class="hxk">${esc(dl)} · ${pad(d.getHours())}:${pad(d.getMinutes())}</div><div class="hxt">Aujourd’hui.</div></div>${S.avatar?`<img class="hxav" alt="2M" src="${S.avatar}">`:`<span class="hxav hxav0">2M</span>`}</header>
+ <button class="hxhero" data-a="go" data-v="argent"><span class="hxorb"></span><span class="hxhv"><span class="hxlb">Disponible</span><b>${Math.round(rm).toLocaleString('fr-FR')} €</b><small>${eur0(rm/30)} par jour jusqu’au 25</small></span></button>
+ ${p.a?`<div class="hxnow"><span>${esc(p.t)}</span><button data-a="${p.a}" data-v="${esc(p.v||'')}">${esc(p.a==='doneTask'?'Fait':p.b.split(' ')[0].replace(/,$/,''))}</button></div>`:''}
+ <div class="hxtl" style="--g:linear-gradient(${grad})">${L.map(x=>`<button class="hxi" data-a="go" data-v="${x.go}" style="--c:${x.c}"><i></i><span class="hxl"><span class="hxr"><b>${esc(x.ti)}</b><em>${esc(x.h)}</em></span><span class="hxr"><small>${esc(x.s)}</small><strong class="${x.vs?'sm':''}">${esc(x.v)}</strong></span></span></button>`).join('')}</div>`};
 function priority(){const pi=payInfo(),h=new Date().getHours(),td=iso();
  if(pi.win&&!pi.p.rec)return{t:'La paie est arrivée ?',s:'Confirme-la, tes prélèvements sont automatiques',a:'payRec',b:'Oui, elle est là'};
  if(pi.p.rec&&pi.left)return{t:'Jour de paie',s:pi.left+(pi.left>1?' actions restantes':' action restante'),a:'go',v:'argent',b:'Ouvrir la checklist'};
